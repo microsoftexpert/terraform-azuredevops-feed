@@ -1,4 +1,4 @@
-# SCOPE — `tf-mod-azuredevops-feed`
+# SCOPE — `terraform-azuredevops-feed`
 
 > **Module type:** `composite`  ·  **Provider:** `microsoft/azuredevops` (`>= 1.0, < 2.0`)  ·  **Scope:** organization-scoped (project scope optional)
 
@@ -22,8 +22,8 @@ Primary resource (`this`): **`azuredevops_feed`**. Tightly-coupled children are 
 
 | Input | Type | Source module |
 |---|---|---|
-| `project_id` *(optional)* | `string` | `tf-mod-azuredevops-project` — **omit for an organization-scoped feed** |
-| `permissions[*].identity_descriptor` | `string` | `tf-mod-azuredevops-group` (`descriptor`), built-in / Entra group descriptors |
+| `project_id` *(optional)* | `string` | `terraform-azuredevops-project` — **omit for an organization-scoped feed** |
+| `permissions[*].identity_descriptor` | `string` | `terraform-azuredevops-group` (`descriptor`), built-in / Entra group descriptors |
 
 > Organization URL and auth (PAT or service principal) are supplied by the provider configuration in the root, not by this module.
 
@@ -43,7 +43,7 @@ Primary resource (`this`): **`azuredevops_feed`**. Tightly-coupled children are 
 | Output | Description | Consumed by |
 |---|---|---|
 | `id` | Primary resource ID (`azuredevops_feed`) | downstream module references |
-| `feed_id` | Resource-specific feed ID for cross-module wiring | `tf-mod-azuredevops-serviceendpoint-artifacts`, publish/restore pipeline tasks |
+| `feed_id` | Resource-specific feed ID for cross-module wiring | `terraform-azuredevops-serviceendpoint-artifacts`, publish/restore pipeline tasks |
 | `name` | Feed name | logging / audit |
 | `project_id` | Project ID, or `null` when org-scoped | scope-aware wiring / audit |
 | `permission_ids` | Map of permission resource IDs by handle | audit |

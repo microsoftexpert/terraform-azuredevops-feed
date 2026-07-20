@@ -40,10 +40,10 @@ Whether it's a star, a professional connection, or a coffee, every gesture helps
 
 ```mermaid
 flowchart LR
- project["tf-mod-azuredevops-project<br/>(emits project_id)"]
- feed["tf-mod-azuredevops-feed<br/>(this module)"]
- artifacts["tf-mod-azuredevops-<br/>serviceendpoint_artifacts"]
- group["tf-mod-azuredevops-group<br/>(emits descriptor)"]
+ project["terraform-azuredevops-project<br/>(emits project_id)"]
+ feed["terraform-azuredevops-feed<br/>(this module)"]
+ artifacts["terraform-azuredevops-<br/>serviceendpoint_artifacts"]
+ group["terraform-azuredevops-group<br/>(emits descriptor)"]
  pipelines["build / release<br/>pipelines"]
 
  project -. "project_id (optional)".-> feed
@@ -56,7 +56,7 @@ flowchart LR
 ```
 
 - `project_id` is **optional** here — unlike most of the suite, the feed keystone can live at the **organization** level with no project at all.
-- `identity_descriptor` values typically come from `tf-mod-azuredevops-group` (`descriptor`) or built-in/Entra identities.
+- `identity_descriptor` values typically come from `terraform-azuredevops-group` (`descriptor`) or built-in/Entra identities.
 - Downstream, the emitted `feed_id` wires into artifact service connections and pipelines that publish/consume packages.
 
 ---
@@ -116,7 +116,7 @@ The Terraform identity must be able to **create feeds** and **administer feed pe
 ## 📁 Module Structure
 
 ```
-tf-mod-azuredevops-feed/
+terraform-azuredevops-feed/
 ├── providers.tf # terraform >= 1.12, azuredevops >= 1.0 < 2.0 — no provider{} block
 ├── variables.tf # name, project_id, features, permissions, retention_policy, timeouts
 ├── main.tf # azuredevops_feed.this + feed_permission.this + feed_retention_policy.this
@@ -133,17 +133,17 @@ Smallest working call — an **organization-scoped** feed:
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name = "casey-shared-packages"
 }
 ```
 
-A **project-scoped** feed, wiring `project_id` from `tf-mod-azuredevops-project`:
+A **project-scoped** feed, wiring `project_id` from `terraform-azuredevops-project`:
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name       = "lending-platform-packages"
   project_id = module.project.project_id
@@ -158,8 +158,8 @@ module "feed" {
 
 | Input | Type | Source module |
 |---|---|---|
-| `project_id` *(optional)* | `string` | `tf-mod-azuredevops-project` — omit for an **organization-scoped** feed |
-| `permissions[*].identity_descriptor` | `string` | `tf-mod-azuredevops-group` (`descriptor`), built-in or Entra group descriptors |
+| `project_id` *(optional)* | `string` | `terraform-azuredevops-project` — omit for an **organization-scoped** feed |
+| `permissions[*].identity_descriptor` | `string` | `terraform-azuredevops-group` (`descriptor`), built-in or Entra group descriptors |
 
 > ℹ️ This module is **organization-scoped by default** — `project_id` is optional, not required. There are no other cross-module inputs; the org URL and auth come from the provider configuration in the root.
 
@@ -168,7 +168,7 @@ module "feed" {
 | Output | Description | Consumed by |
 |---|---|---|
 | `id` | The feed ID (primary output) | downstream module references |
-| `feed_id` | Resource-specific feed ID | `tf-mod-azuredevops-serviceendpoint-artifacts`, publish/restore pipeline tasks |
+| `feed_id` | Resource-specific feed ID | `terraform-azuredevops-serviceendpoint-artifacts`, publish/restore pipeline tasks |
 | `name` | Feed name | logging / audit |
 | `project_id` | Project ID, or `null` when org-scoped | scope-aware wiring / audit |
 | `permission_ids` | Map of permission resource IDs by handle | audit |
@@ -208,7 +208,7 @@ module "feed" {
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name = "casey-shared-packages"
 }
@@ -220,7 +220,7 @@ module "feed" {
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name       = "lending-platform-packages"
   project_id = module.project.project_id
@@ -233,7 +233,7 @@ module "feed" {
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name       = "lending-platform-packages"
   project_id = module.project.project_id
@@ -251,7 +251,7 @@ module "feed" {
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name       = "lending-platform-packages"
   project_id = module.project.project_id
@@ -272,7 +272,7 @@ module "feed" {
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name       = "lending-platform-packages"
   project_id = module.project.project_id
@@ -294,7 +294,7 @@ module "feed" {
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name       = "platform-packages"
   project_id = module.project.project_id
@@ -323,7 +323,7 @@ module "feed" {
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name = "casey-upstream-cache"
 
@@ -343,7 +343,7 @@ module "feed" {
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name = "ephemeral-ci-feed"
 
@@ -360,7 +360,7 @@ module "feed" {
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name = "recovered-packages"
 
@@ -377,7 +377,7 @@ module "feed" {
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   # Organization-scoped feed (no module-level project_id) …
   name = "org-shared-feed"
@@ -399,7 +399,7 @@ module "feed" {
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name = "slow-region-feed"
 
@@ -424,7 +424,7 @@ module "feed" {
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name       = "lending-platform-packages"
   project_id = module.project.project_id
@@ -453,7 +453,7 @@ module "feed" {
 
 ```hcl
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name       = "platform-packages"
   project_id = module.project.project_id
@@ -472,14 +472,14 @@ output "feed_for_pipeline" {
 ```hcl
 # 1) Foundation project
 module "project" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-project?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-project?ref=v1.0.0"
 
   name = "Lending Platform"
 }
 
 # 2) An identity group to grant feed access to
 module "dev_group" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-group?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-group?ref=v1.0.0"
 
   project_id   = module.project.project_id
   display_name = "Lending Platform Developers"
@@ -493,7 +493,7 @@ data "azuredevops_group" "build_service" {
 
 # 4) The feed, wiring project_id + descriptors, with retention and tiered roles
 module "feed" {
-  source = "git::https://github.com/microsoftexpert/tf-mod-azuredevops-feed?ref=v1.0.0"
+  source = "git::https://github.com/microsoftexpert/terraform-azuredevops-feed?ref=v1.0.0"
 
   name       = "lending-platform-packages"
   project_id = module.project.project_id
@@ -607,7 +607,7 @@ output "feed_id" {
 ## 🚀 Runbook
 
 ```powershell
-cd C:\GitHubCode\newazuredevopsmodules\tf-mod-azuredevops-feed
+cd C:\GitHubCode\newazuredevopsmodules\terraform-azuredevops-feed
 terraform init -backend=false
 terraform validate
 terraform fmt -check
